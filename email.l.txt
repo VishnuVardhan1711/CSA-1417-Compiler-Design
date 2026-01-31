@@ -1,0 +1,19 @@
+%{
+%}
+
+%%
+^[a-z0-9._]+@[a-z]+(\.com|\.in)$   { printf("It is valid\n"); return 0; }
+.*                                 { printf("It is not valid\n"); return 0; }
+%%
+
+int yywrap(void)
+{
+    return 1;
+}
+
+int main()
+{
+    printf("Enter the mail: ");
+    yylex();
+    return 0;
+}
